@@ -26,6 +26,9 @@
 
   home.file.".gitconfig".source = ./files/gitconfig;
 
+  # Personal scripts.
+  home.sessionPath = [ "$HOME/.local/bin" ];
+
   # Keep the existing shell PATH setup, but load database credentials from an
   # untracked local file so secrets never enter the Nix store.
   programs.bash = {

@@ -80,6 +80,9 @@ in
 
     # AI
     claude-code
+
+    # Video
+    vlc
   ];
 
   programs.gnupg.agent = {
