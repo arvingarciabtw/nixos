@@ -87,8 +87,12 @@ in
 
   programs.gnupg.agent = {
     enable = true;
-    pinentryPackage = pkgs.pinentry-curses;
     enableSSHSupport = true;
+    pinentryPackage = pkgs.pinentry-gnome3;
+    settings = {
+      default-cache-ttl-ssh = 28800;
+      max-cache-ttl-ssh = 28800;
+    };
   };
 
   # ditto reads /dev/input/event*, so it needs a capability wrapper.
