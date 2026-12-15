@@ -350,6 +350,11 @@ window-rule {
 }
 
 binds {
+    // Area screen recording toggle (slurp + wl-screenrec)
+    Shift+Print hotkey-overlay-title="Toggle Area Screen Recording" {
+        spawn-sh "if pgrep -x wl-screenrec >/dev/null; then pkill -INT -x wl-screenrec && notify-send -t 2000 'Screen Recording' 'Saved to ~/Videos'; else GEOM=$(slurp -b '#00000080' -c '#cba6f7ff') || exit 1; mkdir -p \"$HOME/Videos\"; FILE=\"$HOME/Videos/recording-$(date +%Y-%m-%d_%H-%M-%S).mp4\"; notify-send -t 2000 'Screen Recording' 'Recording started...'; wl-screenrec -g \"$GEOM\" -f \"$FILE\" && wl-copy \"file://$FILE\" -t text/uri-list; fi";
+    }
+
     // VOXTYPE
     Mod+D hotkey-overlay-title="Dictate: voxtype" { spawn "voxtype" "record" "toggle"; }
     // Keys consist of modifiers separated by + signs, followed by an XKB key name

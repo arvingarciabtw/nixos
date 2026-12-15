@@ -83,6 +83,10 @@ in
 
     # Video
     vlc
+    wl-screenrec
+    libnotify
+    wl-clipboard
+    slurp
   ];
 
   programs.gnupg.agent = {
