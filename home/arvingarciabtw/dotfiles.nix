@@ -18,6 +18,8 @@
 
     "yazi/keymap.toml".source = ./files/yazi/keymap.toml;
 
+    "lazygit/config.yml".source = ./files/lazygit/config.yml;
+
     "fastfetch/config.jsonc".source = ./files/fastfetch/config.jsonc;
     "fastfetch/nixos_logo.txt".source = ./files/fastfetch/nixos_logo.txt;
 

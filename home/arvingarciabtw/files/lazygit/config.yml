@@ -1,0 +1,5 @@
+# Keep commit bodies as typed. Lazygit wraps them at 72 by default, and
+# Bitbucket shows those hard wraps as visible line breaks.
+git:
+  commit:
+    autoWrapCommitMessage: false
