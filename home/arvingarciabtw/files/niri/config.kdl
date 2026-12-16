@@ -277,8 +277,9 @@ layout {
 // spawn-sh-at-startup "qs -c ~/source/qs/MyAwesomeShell"
 
 hotkey-overlay {
-    // Uncomment this line to disable the "Important Hotkeys" pop-up at startup.
-    // skip-at-startup
+    // The built-in overlay is replaced by the Quickshell "hotkeys" config
+    // (bound to Mod+Shift+Slash below); don't show it at startup.
+    skip-at-startup
 }
 
 // Uncomment this line to ask the clients to omit their client-side decorations if possible.
@@ -373,8 +374,8 @@ binds {
     // `niri msg action do-something`.
 
     // Mod-Shift-/, which is usually the same as Mod-?,
-    // shows a list of important hotkeys.
-    Mod+Shift+Slash { show-hotkey-overlay; }
+    // toggles the hotkey cheat sheet (Quickshell config "hotkeys").
+    Mod+Shift+Slash hotkey-overlay-title="Show Important Hotkeys" { spawn-sh "pkill -f '^quickshell -c hotkeys' || quickshell -c hotkeys"; }
 
     // Suggested binds for running programs: terminal, app launcher, screen locker.
     Mod+T hotkey-overlay-title="Open a Terminal: ghostty" { spawn "ghostty"; }
