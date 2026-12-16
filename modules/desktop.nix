@@ -23,7 +23,7 @@
   fonts = {
     packages = with pkgs; [
       corefonts
-      commit-mono
+      fantasque-sans-mono
       noto-fonts
       noto-fonts-cjk-sans
       noto-fonts-color-emoji
@@ -31,7 +31,7 @@
     ];
 
     fontconfig.defaultFonts = {
-      monospace = [ "Commit Mono" ];
+      monospace = [ "Fantasque Sans Mono" ];
       sansSerif = [ "Noto Sans" ];
       serif = [ "Noto Serif" ];
       emoji = [ "Noto Color Emoji" ];

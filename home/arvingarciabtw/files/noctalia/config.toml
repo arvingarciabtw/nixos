@@ -5,7 +5,7 @@ end = ["media", "network", "volume", "brightness", "battery", "session"]
 
 padding = 20
 margin_ends = 0
-font_scale = 0.9
+font_scale = 1.1
 widget_spacing = 20
 radius = 0
 thickness = 56
@@ -15,7 +15,7 @@ border_width = 1.0
 
 [shell]
 polkit_agent = true
-font_family = "Commit Mono"
+font_family = "Fantasque Sans Mono"
 
 [theme]
 source = "custom"

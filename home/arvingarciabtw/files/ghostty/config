@@ -1,10 +1,10 @@
 gtk-titlebar = false
 window-decoration = false
 
-font-family = "Commit Mono"
-font-size = 10
+font-family = "Fantasque Sans Mono"
+font-size = 12
 
-adjust-cell-height = 40%
+adjust-cell-height = 20%
 
 theme = "Monokai Pro"
 
