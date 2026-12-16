@@ -655,3 +655,4 @@ binds {
 
 // Autostart for the Niri compositor
 spawn-at-startup "noctalia"
+spawn-at-startup "quickshell" "-c" "bg" "--no-duplicate"

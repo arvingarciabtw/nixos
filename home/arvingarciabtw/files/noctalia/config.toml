@@ -17,6 +17,11 @@ border_width = 1.0
 polkit_agent = true
 font_family = "Fantasque Sans Mono"
 
+# The desktop background is drawn by Quickshell (config "bg").
+# Keep Noctalia's wallpaper path for color extraction and the lock screen.
+[wallpaper]
+enabled = false
+
 [theme]
 source = "custom"
 custom_palette = "MonokaiPro"

@@ -5,6 +5,7 @@
     ./dotfiles.nix
     ./niri.nix
     ./noctalia.nix
+    ./quickshell.nix
   ];
 
   home = {
