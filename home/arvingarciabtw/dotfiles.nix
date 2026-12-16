@@ -8,7 +8,7 @@
 }:
 {
   xdg.configFile = {
-    "ghostty/config".source = ./files/ghostty/config;
+    "ghostty/config.ghostty".source = ./files/ghostty/config;
 
     "tmux/tmux.conf".source = ./files/tmux/tmux.conf;
 
