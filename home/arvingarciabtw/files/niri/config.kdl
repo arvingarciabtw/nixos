@@ -162,7 +162,7 @@ layout {
     // You can change how the focus ring looks.
     focus-ring {
         // Uncomment this line to disable the focus ring.
-        on
+        off
 
         // How many logical pixels the ring extends out from the windows.
         width 1
@@ -201,10 +201,10 @@ layout {
     border {
         // The settings are the same as for the focus ring.
         // If you enable the border, you probably want to disable the focus ring.
-        off
+        on
 
         width 1
-        active-color "#A9DC76"
+        active-color "#727072"
         inactive-color "#403E41"
 
         // Color of the border around windows that request your attention.
@@ -260,12 +260,12 @@ layout {
     // Left and right struts will cause the next window to the side to always be visible.
     // Top and bottom struts will simply add outer gaps in addition to the area occupied by
     // layer-shell panels and regular gaps.
-    struts {
-    	left 1
-	right 1
-	top 1
-	bottom 1
-    }
+    // struts {
+    //     left 1
+    //     right 1
+    //     top 1
+    //     bottom 1
+    // }
 }
 
 // Add lines like this to spawn processes at startup.
