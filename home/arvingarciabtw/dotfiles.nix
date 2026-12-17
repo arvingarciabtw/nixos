@@ -24,6 +24,17 @@
     "fastfetch/nixos_logo.txt".source = ./files/fastfetch/nixos_logo.txt;
 
     "fontconfig/conf.d/99-dotfiles.conf".source = ./files/fontconfig/fonts.conf;
+
+    # Link the Neovim config so a rebuild picks up repo changes. lazy.nvim and
+    # LazyVim rewrite lazy-lock.json and lazyvim.json, so those stay seeded.
+    "nvim/init.lua".source = ./files/nvim/init.lua;
+    "nvim/lua".source = ./files/nvim/lua;
+    "nvim/colors".source = ./files/nvim/colors;
+    "nvim/.gitignore".source = ./files/nvim/.gitignore;
+    "nvim/.neoconf.json".source = ./files/nvim/.neoconf.json;
+    "nvim/LICENSE".source = ./files/nvim/LICENSE;
+    "nvim/README.md".source = ./files/nvim/README.md;
+    "nvim/stylua.toml".source = ./files/nvim/stylua.toml;
   };
 
   home.file.".gitconfig".source = ./files/gitconfig;
@@ -64,8 +75,8 @@
     '';
   };
 
-  # btop saves its config on exit, ditto and nom rewrite state, and Neovim and
-  # OpenCode update their own files. Seed those once and leave them writable.
+  # btop saves its config on exit, ditto and nom rewrite state, and OpenCode
+  # updates its own files. Seed those once and leave them writable.
   home.activation.seedDotfiles = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     seed_path() {
       local src="$1"
@@ -81,7 +92,8 @@
     seed_path ${./files/btop} "$HOME/.config/btop"
     seed_path ${./files/ditto} "$HOME/.config/ditto"
     seed_path ${./files/nom/config.yml} "$HOME/.config/nom/config.yml"
-    seed_path ${./files/nvim} "$HOME/.config/nvim"
+    seed_path ${./files/nvim/lazy-lock.json} "$HOME/.config/nvim/lazy-lock.json"
+    seed_path ${./files/nvim/lazyvim.json} "$HOME/.config/nvim/lazyvim.json"
     seed_path ${./files/opencode} "$HOME/.config/opencode"
   '';
 }

@@ -54,8 +54,8 @@ home manager owns the curated dotfiles:
 
 | management | dotfiles |
 | --- | --- |
-| linked from the repo | bash environment, `ghostty`, `tmux`, `tmuxinator`, `yazi`, `fastfetch`, `fontconfig`, `.gitconfig` |
-| seeded once and left writable (apps rewrite their own files) | `btop`, `ditto`, `nom`, `nvim`, `opencode` |
+| linked from the repo | bash environment, `ghostty`, `tmux`, `tmuxinator`, `yazi`, `fastfetch`, `fontconfig`, `.gitconfig`, `nvim` config |
+| seeded once and left writable (apps rewrite their own files) | `btop`, `ditto`, `nom`, `nvim` lock files, `opencode` |
 
 secrets are not in the repo. shell secrets live in
 `~/.config/secrets/shell.env`and are loaded by `.bashrc` if the
