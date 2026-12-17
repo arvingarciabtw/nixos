@@ -12,6 +12,7 @@ ShellRoot {
     id: shellRoot
 
     property var entries: []
+    property bool ready: false
     property real keyColumnWidth: 0
     property real actionColumnWidth: 0
 
@@ -92,6 +93,11 @@ ShellRoot {
             onStreamFinished: {
                 const result = Parse.parseNiriHotkeys(text);
                 shellRoot.entries = result.entries;
+                // Let the layout settle while the window is still hidden so
+                // the first visible frame already has the full list.
+                Qt.callLater(function() {
+                    shellRoot.ready = true;
+                });
             }
         }
     }
@@ -111,18 +117,27 @@ ShellRoot {
                 bottom: true
             }
 
+            visible: shellRoot.ready
             color: "transparent"
             exclusionMode: ExclusionMode.Ignore
             WlrLayershell.namespace: "hotkeys"
             WlrLayershell.layer: WlrLayer.Overlay
-            WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
+            WlrLayershell.keyboardFocus: shellRoot.ready
+                ? WlrKeyboardFocus.Exclusive
+                : WlrKeyboardFocus.None
+
+            onVisibleChanged: {
+                if (visible) rootItem.forceActiveFocus();
+            }
 
             Item {
                 id: rootItem
                 anchors.fill: parent
-                focus: true
+                focus: shellRoot.ready
 
-                Component.onCompleted: rootItem.forceActiveFocus()
+                Component.onCompleted: {
+                    if (shellRoot.ready) rootItem.forceActiveFocus();
+                }
                 Keys.onPressed: function(event) {
                     Qt.quit();
                 }
