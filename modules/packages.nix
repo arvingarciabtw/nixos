@@ -87,7 +87,19 @@ in
     libnotify
     wl-clipboard
     slurp
+
+    # Rust
+    cargo
+    pkg-config
+
+    # texo runtime (LaTeX compile, PDF preview, sandboxing)
+    tectonic
+    poppler-utils
+    bubblewrap
   ];
+
+  # Let cargo builds (e.g. `cargo install texo`) find libdbus via pkg-config.
+  environment.sessionVariables.PKG_CONFIG_PATH = "${pkgs.dbus.dev}/lib/pkgconfig";
 
   programs.gnupg.agent = {
     enable = true;

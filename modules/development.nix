@@ -15,4 +15,6 @@
 
   # Allows binaries from outside Nix to run on NixOS.
   programs.nix-ld.enable = true;
+  # Prebuilt binaries (e.g. texo) dynamically link against libdbus-1.
+  programs.nix-ld.libraries = [ pkgs.dbus ];
 }
