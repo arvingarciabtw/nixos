@@ -135,6 +135,28 @@ in
     dedicatedServer.openFirewall = true;
   };
 
+  # Sober (Roblox) is only distributed via Flathub.
+  services.flatpak.enable = true;
+
+  # Install Flathub and Sober at boot.
+  systemd.services.flatpak-sober = {
+    description = "Install Sober (Roblox) Flatpak";
+    wantedBy = [ "multi-user.target" ];
+    wants = [ "network-online.target" ];
+    after = [ "network-online.target" ];
+    path = [ pkgs.flatpak ];
+    script = ''
+      flatpak remote-add --system --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+      if ! flatpak info --system org.vinegarhq.Sober >/dev/null 2>&1; then
+        flatpak install --system --noninteractive -y flathub org.vinegarhq.Sober
+      fi
+    '';
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+    };
+  };
+
   # Firefox
   programs.firefox = {
     enable = true;
