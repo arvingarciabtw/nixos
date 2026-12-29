@@ -29,11 +29,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1788612418,
-        "narHash": "sha256-7cm/zOgIz9w/UGxAVZJ9KcOdxWj4xTUtVg+aRjXfCfw=",
+        "lastModified": 1798413926,
+        "narHash": "sha256-evg7Ag1+QGAS8RBSztZQyWApsExmyJ9fyDB4gDIvuM0=",
         "owner": "arvingarciabtw",
         "repo": "ditto",
-        "rev": "817ac0a35ff91ab79f04e6a46f035a74d76d4046",
+        "rev": "e109be251d440ab9193e46a2795921ed370b5ddc",
         "type": "github"
       },
       "original": {
