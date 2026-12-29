@@ -10,7 +10,7 @@ widget_spacing = 20
 radius = 0
 thickness = 56
 shadow = false
-border = "surface_variant" 
+border = "surface_variant"
 border_width = 1.0
 
 [shell]

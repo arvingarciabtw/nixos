@@ -67,12 +67,6 @@
     initExtra = ''
       PS1='\n\[\e[38;2;114;112;114m\]\w\[\e[0m\] \[\e[38;2;193;192;192m\]\$\[\e[0m\] '
     '';
-
-    profileExtra = ''
-      [ -f "$HOME/.deno/env" ] && . "$HOME/.deno/env"
-      [ -f "$HOME/.local/bin/env" ] && . "$HOME/.local/bin/env"
-      [ -f "$HOME/.config/vite-plus/env" ] && . "$HOME/.config/vite-plus/env"
-    '';
   };
 
   # btop saves its config on exit, ditto and nom rewrite state, and OpenCode
